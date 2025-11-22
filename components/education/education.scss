@@ -1,0 +1,66 @@
+/* src/app/components/education/education.scss */
+
+// This wrapper centers the list and limits its width
+.education-timeline {
+  max-width: 800px; // Keeps the timeline from being too wide on desktops
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; // Space between each card
+}
+
+// Styles for the card itself
+.education-item {
+  display: flex;
+  align-items: center; // Vertically center icon and text
+  gap: 1.5rem;
+  padding: 1.5rem; // Standard card padding
+}
+
+// Left-side icon
+.education-icon {
+  fa-icon {
+    font-size: 2.5rem;
+    color: var(--primary);
+    width: 40px; // Gives the icon a fixed space
+  }
+}
+
+// Right-side text content
+.education-details {
+  display: flex;
+  flex-direction: column;
+
+  .education-period {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--primary);
+    opacity: 0.9;
+    margin-bottom: 0.25rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0; // Remove default margins
+  }
+
+  p {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin: 0; // Remove default margins
+    line-height: 1.5;
+  }
+}
+
+// Responsive tweak for small mobile screens
+@media (max-width: 480px) {
+  .education-item {
+    flex-direction: column; // Stack icon on top of text
+    align-items: flex-start; // Align left
+  }
+  .education-icon {
+    margin-bottom: 0.5rem;
+  }
+}

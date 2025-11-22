@@ -1,0 +1,27 @@
+<!-- src/app/components/education/education.html -->
+<section id="education">
+  <div class="container">
+    <h2 class="section-heading" data-aos="fade-up">Education</h2>
+
+    <!-- Wrapper for the centered "timeline" list -->
+    <div class="education-timeline">
+
+      <!-- Loop over each education item -->
+      <div class="glow-card education-item" *ngFor="let item of education" data-aos="fade-up" data-aos-delay="100">
+        
+        <!-- Icon on the left -->
+        <div class="education-icon">
+          <fa-icon [icon]="faGraduationCap"></fa-icon>
+        </div>
+
+        <!-- Details on the right -->
+        <div class="education-details">
+          <span class="education-period">{{ item.period }}</span>
+          <h3>{{ item.degree }}</h3>
+          <p>{{ item.institution }}</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

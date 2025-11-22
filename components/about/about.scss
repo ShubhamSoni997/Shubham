@@ -1,0 +1,59 @@
+/* src/app/components/about/about.scss */
+
+.about-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/*
+  Container for the LinkedIn card
+  - Centers the card/button horizontally
+*/
+.linkedin-card-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+  
+  /* This is the div that *contains* the fallback link.
+    We'll add text-align: center to it.
+  */
+  .badge-base {
+    text-align: center; /* <-- THIS IS THE NEW LINE THAT FIXES IT */
+  }
+  
+  /*
+    Styles to make the LinkedIn fallback link
+    look like an attractive, modern button.
+  */
+  .LI-simple-link {
+    // 1. Reset link styles
+    text-decoration: none;
+    color: #fff; // White text
+
+    // 2. Apply your existing .btn styles
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 99px;
+    font-weight: 600;
+    font-family: var(--font-main); // Make sure it uses Poppins
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px 0 var(--glow);
+
+    // 3. Add hover glow
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px 5px var(--glow);
+    }
+  }
+
+  // This hides the 'badge-base__link' class if the script loads,
+  // but shows our styled button if it fails.
+  .LI-profile-badge .badge-base__link {
+    display: inline-block;
+  }
+}

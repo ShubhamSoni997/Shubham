@@ -1,0 +1,131 @@
+/* src/app/components/experience/experience.scss */
+
+/* Main container for the vertical timeline */
+.timeline-container {
+  position: relative;
+  max-width: 800px;
+  margin: 2rem auto; /* Centered with space */
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem; /* Space between each job card */
+}
+
+/* The central vertical line */
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 20px; /* Position the line */
+  bottom: 10px;
+  width: 4px;
+  background: var(--card-bg); /* A subtle line color */
+  border-radius: 2px;
+  z-index: 1;
+}
+
+/* Each "row" in the timeline */
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding-left: 55px; /* Space for the dot and line */
+  z-index: 2;
+}
+
+/* The glowing dot on the timeline */
+.timeline-dot {
+  position: absolute;
+  left: 10px; /* Aligns with the line's center */
+  top: 15px;  /* Aligns with the card's text */
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg); /* Matches page background */
+  border: 4px solid var(--primary);
+  box-shadow: 0 0 15px var(--glow);
+  
+  /* Animation to "pulse" the dot */
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px var(--glow);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px 10px var(--glow);
+  }
+}
+
+/* The content card for each job (using your .glow-card class) */
+.timeline-content {
+  width: 100%;
+  padding: 1.5rem 2rem;
+  
+  /* Styling for the text inside the card */
+  .timeline-period {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  
+  .timeline-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+  }
+  
+  .timeline-company {
+    font-size: 1.1rem;
+    font-weight: 500;
+    opacity: 0.8;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-duration {
+    display: inline-block; /* Makes the background fit the text */
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--bg); /* Use main page bg for contrast */
+    padding: 0.25rem 0.75rem;
+    border-radius: 99px;
+    border: 1px solid var(--primary);
+    margin-bottom: 1.25rem;
+  }
+  
+  .timeline-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    opacity: 0.9;
+    margin: 0;
+  }
+}
+
+/* Responsive: On mobile, move the line and dot */
+@media (max-width: 600px) {
+  .timeline-container::before {
+    left: 10px; /* Move line closer to the edge */
+  }
+  
+  .timeline-item {
+    padding-left: 35px; /* Less padding */
+  }
+  
+  .timeline-dot {
+    left: 0; /* Align dot with the line */
+    width: 20px;
+    height: 20px;
+  }
+
+  .timeline-content {
+    padding: 1rem 1.25rem;
+    .timeline-title { font-size: 1.25rem; }
+    .timeline-company { font-size: 1rem; }
+  }
+}

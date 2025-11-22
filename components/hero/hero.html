@@ -1,0 +1,41 @@
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-content" data-aos="fade-right">
+        <h2>Hi, my name is</h2>
+        <h1>Shubham Soni</h1>
+        <h2>Software Engineer</h2>
+        <p>
+          Results-oriented and innovative Software Engineer. Easily communicates complex
+          technical requirements to non-technical stakeholders. Excellent record in
+          enterprise-wide development projects.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn">Get In Touch</a>
+          <a href="assets/Kuldeep_Kumar_DotNet_Dev.pdf" download class="btn btn-secondary">
+            Download Resume
+          </a>
+        </div>
+
+        <div class="social-links">
+          <a [href]="emailUrl" target="_blank" title="Email" aria-label="Send me an email">
+            <fa-icon [icon]="faEnvelope"></fa-icon>
+          </a>
+          <a [href]="githubUrl" target="_blank" title="GitHub" aria-label="View my GitHub profile">
+            <fa-icon [icon]="faGithub"></fa-icon>
+          </a>
+          <a [href]="linkedinUrl" target="_blank" title="LinkedIn" aria-label="View my LinkedIn profile">
+            <fa-icon [icon]="faLinkedin"></fa-icon>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image-container" data-aos="fade-left" data-aos-delay="200">
+        <img [src]="githubProfileImageUrl || localProfileImageUrl" alt="Shubham Soni Profile Photo" class="hero-image">
+      </div>
+
+    </div>
+  </div>
+</section>

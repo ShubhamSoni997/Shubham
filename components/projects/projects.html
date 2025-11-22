@@ -1,0 +1,15 @@
+<section id="projects" class="section-bg">
+    <div class="container">
+        <h2 class="section-heading" data-aos="fade-up">Key Projects</h2>
+        <div class="card-grid">
+            <div class="glow-card" *ngFor="let project of projects" data-aos="fade-up">
+                <h3>{{ project.name }}</h3>
+                <h4>{{ project.role }}</h4>
+                <p>{{ project.description }}</p>
+                <div class="tech-stack">
+                    <span class="tech-chip" *ngFor="let t of project.tech">{{ t }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,47 @@
+<footer>
+  <div class="container">
+    <div class="footer-content">
+
+      <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+        <a href="#" class="footer-logo">Shubham.dev</a>
+        <p>A .NET Software Engineer passionate about building efficient and scalable solutions.</p>
+      </div>
+
+      <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+        <h4>Connect</h4>
+        <div class="social-links">
+          <a [href]="'mailto:' + email" target="_blank" title="Email" aria-label="Send me an email">
+            <fa-icon [icon]="faEnvelope"></fa-icon>
+            <span>Email</span>
+          </a>
+          <a [href]="linkedinUrl" target="_blank" title="LinkedIn" aria-label="View my LinkedIn profile">
+            <fa-icon [icon]="faLinkedin"></fa-icon>
+            <span>LinkedIn</span>
+          </a>
+          <a [href]="githubUrl" target="_blank" title="GitHub" aria-label="View my GitHub profile">
+            <fa-icon [icon]="faGithub"></fa-icon>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} Shubham Soni. All rights reserved.</p>
+      <button (click)="scrollToTop()" class="back-to-top" title="Back to Top" aria-label="Scroll back to the top of the page">
+        <fa-icon [icon]="faArrowUp"></fa-icon>
+      </button>
+    </div>
+  </div>
+</footer>

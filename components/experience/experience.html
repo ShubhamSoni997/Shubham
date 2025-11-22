@@ -1,0 +1,23 @@
+<section id="experience">
+  <div class="container">
+    <h2 class="section-heading" data-aos="fade-up">Work Experience</h2>
+
+    <div class="timeline-container">
+
+      <div class="timeline-item" *ngFor="let job of workHistory" data-aos="fade-up">
+        
+        <div class="timeline-content glow-card">
+          <span class="timeline-period">{{ job.period }}</span>
+          <h3 class="timeline-title">{{ job.title }}</h3>
+          <h4 class="timeline-company">{{ job.company }}</h4>
+          <span class="timeline-duration">{{ job.duration }}</span>
+          <p class="timeline-description">{{ job.description }}</p>
+        </div>
+        
+        <div class="timeline-dot"></div>
+        
+      </div>
+
+    </div>
+  </div>
+</section>

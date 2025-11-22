@@ -1,0 +1,28 @@
+.section-bg {
+    background: var(--card-bg);
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.skill-chip {
+    display: inline-block;
+    background: var(--bg); // Use main bg for contrast
+    color: var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: 99px;
+    font-weight: 500;
+    border: 1px solid var(--primary);
+    transition: all 0.3s ease;
+}
+
+.skill-chip:hover {
+    background: var(--primary);
+    color: var(--bg);
+    box-shadow: 0 0 15px 0px var(--glow);
+    transform: scale(1.05);
+}

@@ -1,0 +1,44 @@
+.section-bg {
+    background: var(--card-bg);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.glow-card {
+    h3 {
+        font-size: 1.5rem;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+    h4 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        opacity: 0.9;
+    }
+    p {
+        margin-bottom: 1.5rem;
+        opacity: 0.8;
+        line-height: 1.6;
+    }
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tech-chip {
+    font-size: 0.8rem;
+    background: var(--bg);
+    padding: 0.25rem 0.75rem;
+    border-radius: 99px;
+    font-weight: 500;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}

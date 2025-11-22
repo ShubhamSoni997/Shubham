@@ -1,0 +1,176 @@
+/* src/app/components/hero/hero.scss */
+
+#hero {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+// NEW: Grid layout for text and image
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr; // Give text a bit more space
+  align-items: center;
+  gap: 3rem;
+}
+
+// UPDATED: Hero content (now on the left)
+.hero-content {
+  text-align: left; // No longer centered
+  margin: 0;
+  max-width: 100%; // Remove the old max-width
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--text);
+    opacity: 0.8;
+    margin-bottom: 2rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 0 2.5rem 0; // Removed auto margin
+    opacity: 0.9;
+    line-height: 1.7;
+  }
+}
+
+.social-links {
+  display: flex;
+  justify-content: flex-start; // Align to the left
+  gap: 1.5rem;
+  margin-top: 2rem;
+
+  a {
+    font-size: 1.5rem;
+    color: var(--text);
+    transition: all 0.3s ease;
+  }
+
+  a:hover {
+    color: var(--primary);
+    transform: scale(1.2);
+    text-shadow: 0 0 15px var(--glow);
+  }
+}
+
+// NEW: Image Styles
+.hero-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-image {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  object-fit: cover; // Prevents stretching
+  position: relative; // Sits on top of the glow
+  z-index: 2;
+  border: 4px solid var(--primary);
+  
+  // 1. "Beautiful Border" Animation
+  box-shadow: 0 0 20px 0 var(--glow);
+  animation: pulse-glow 3s infinite alternate;
+  
+  // 2. Transition for hover/click
+  transition: all 0.3s ease-out;
+}
+
+// Pulsing glow animation
+@keyframes pulse-glow {
+  from {
+    box-shadow: 0 0 20px -5px var(--glow);
+  }
+  to {
+    box-shadow: 0 0 40px 10px var(--glow);
+  }
+}
+
+// 3. Hover Animation
+.hero-image:hover {
+  transform: scale(1.05) rotate(3deg); // Lifts and tilts
+  cursor: pointer;
+  animation-play-state: paused; // Pause pulse to make hover glow static
+  box-shadow: 0 0 50px 15px var(--glow); // Brighter glow on hover
+}
+
+// 4. Click Animation
+.hero-image:active {
+  transform: scale(0.98); // "Pressed" effect
+  transition-duration: 0.1s;
+}
+
+// --- Responsive ---
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr; // Stack columns
+  }
+  .hero-content {
+    text-align: center; // Center text on mobile
+    order: 2; // Move text below image
+    margin-top: 2rem;
+  }
+  .hero-image-container {
+    order: 1; // Move image above text
+  }
+  .social-links {
+    justify-content: center; // Center social links on mobile
+  }
+  .hero-image {
+    width: 250px;
+    height: 250px;
+  }
+  .hero-content h1 { font-size: 2.5rem; }
+  .hero-content h2 { font-size: 1.5rem; }
+}
+
+// Container for the two hero buttons
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+// Style for the new secondary button
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  box-shadow: none; // No glow by default
+
+  &:hover {
+    background: var(--primary);
+    color: var(--card-bg); // Use card background for text color on hover
+    box-shadow: 0 0 25px 5px var(--glow);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 900px) {
+  .hero-buttons {
+    justify-content: center; // Center buttons on mobile
+  }
+}

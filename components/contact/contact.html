@@ -1,0 +1,50 @@
+<section id="contact" class="section-bg">
+  <div class="container">
+    <h2 class="section-heading" data-aos="fade-up">Contact Me</h2>
+    <div class="contact-grid">
+
+      <div class="contact-info" data-aos="fade-up" data-aos-delay="100">
+        <h3>Get In Touch</h3>
+        <p>
+          I'm always open to discussing new projects, creative ideas, or opportunities. Feel free to reach out!
+        </p>
+
+        <div class="info-item">
+          <fa-icon [icon]="faEnvelope"></fa-icon>
+          <a [href]="'mailto:' + email">{{ email }}</a>
+        </div>
+
+        <div class="info-item">
+          <fa-icon [icon]="faPhone"></fa-icon>
+          <a [href]="'tel:' + phone">{{ phone }}</a>
+        </div>
+
+        <div class="social-links">
+          <a [href]="linkedinUrl" target="_blank" title="LinkedIn" aria-label="View my LinkedIn profile">
+            <fa-icon [icon]="faLinkedin"></fa-icon>
+          </a>
+          <a [href]="githubUrl" target="_blank" title="GitHub" aria-label="View my GitHub profile">
+            <fa-icon [icon]="faGithub"></fa-icon>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form" data-aos="fade-up" data-aos-delay="200">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Shubham Soni" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" placeholder="gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Hi Shubham, I'd like to talk about..." required></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+
+    </div>
+  </div>
+</section>
